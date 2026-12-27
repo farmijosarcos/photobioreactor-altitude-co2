@@ -4,7 +4,7 @@
   "version": "3.0.0",
   "language": "spa",
   "access_right": "open",
-  "license": "MIT",
+  "license": "mit",
   "description": "<p>R code, result files and supplementary material for the article <em>Modelling Altitude-Dependent CO2 Mass Transfer and the Operational Carbon Balance of Microalgal Photobioreactors</em> (project DIPI-077, ESPOCH, Riobamba, Ecuador).</p><p>The model couples gas&ndash;liquid CO2 transfer, carbonate speciation, light-limited microalgal growth and the operational carbon balance of bubble-column photobioreactors at 2754 m a.s.l. The deposit includes the altitude comparison, a paired Monte Carlo analysis and a Sobol sensitivity analysis. All parameters are taken from the literature or are stated hypotheses; the model has not been validated experimentally. Documentation and code comments are in Spanish; the supplementary material is in English.</p>",
   "creators": [
     {
