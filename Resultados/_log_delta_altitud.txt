@@ -1,0 +1,30 @@
+## delta_altitud.R  --  2026-12-27 07:32:41  --  204.7 s
+  512 muestras x 2 altitudes = 1024 corridas, 4 nucleos
+  64/512  0.4 min
+  128/512  0.8 min
+  192/512  1.3 min
+  256/512  1.7 min
+  320/512  2.1 min
+  384/512  2.6 min
+  448/512  3.0 min
+  512/512  3.4 min
+
+512 muestras, 509 utiles (F0 > 0.1 g)
+
+DIFERENCIA ABSOLUTA dF (g):
+   2.5%     25%     50%     75%   97.5% 
+-0.7360 -0.2163 -0.0285 -0.0003  0.1559 
+
+DIFERENCIA RELATIVA (%):
+  2.5%    25%    50%    75%  97.5% 
+-6.018 -2.323 -0.507 -0.009  1.987 
+
+muestras con MAYOR fijacion a 2754 m: 12.6 %
+muestras con penalizacion mayor al 1 %: 42.6 %
+muestras con penalizacion mayor al 5 %: 7.5 %
+
+CORRELACION DE LA DIFERENCIA RELATIVA CON CADA PARAMETRO (Spearman):
+   K_S   mu_r    K_i    k_d    x_C     I0    K_N  f_kla   Y_NX   k_bg    k_a 
+-0.408 -0.223 -0.070 -0.065 -0.030  0.000  0.010  0.033  0.039  0.044  0.154 
+   K_I   beta 
+ 0.228  0.483 

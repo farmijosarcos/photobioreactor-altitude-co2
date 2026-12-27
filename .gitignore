@@ -1,0 +1,7 @@
+# Estado de sesión de R / RStudio
+.RData
+.Rhistory
+.Rproj.user/
+*.Rproj
+.DS_Store
+Thumbs.db

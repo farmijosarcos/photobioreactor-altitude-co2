@@ -1,0 +1,127 @@
+## reproducir.R figuras -- 2026-12-27 07:39:37 -- 30.3 s
+
+==========================================================================
+1. VERIFICACION: reproduccion del caso enviado a revision (4.0 L)
+==========================================================================
+  biomasa final (kg m-3)                   0.4001  esperado     0.4001   OK
+  profundidad optica tau (-)               5.6666  esperado     5.6660   OK
+  irradiancia media (umol m-2 s-1)        43.9656  esperado    43.9700   OK
+  pH final                                 6.7670  esperado     6.7670   OK
+  eta (%)                                  5.4388  esperado     5.4380   OK
+  CO2 fijado bruto (g)                     3.4506  esperado     3.4502   OK
+
+  Desajuste entre fijacion neta y carbono en biomasa, caso publicado: 24.60 %
+  (ese 24.6 % es el defecto que corrige devolver el carbono de k_d)
+
+==========================================================================
+2. EFECTO DE CADA CORRECCION, camara de 4.0 L, a 7 d
+==========================================================================
+                           paso      X bruta  neta     E  emit razon  desaj_bio
+                    0 publicado 0.4001 3.451 3.451 5.149 832.1 241.2  2.460e+01
+    1 + carbono de k_d devuelto 0.4004 3.453 2.772 5.149 832.1 300.2  1.543e-13
+           2 + fotoperiodo 16 h 0.2241 1.824 1.377 3.657 591.0 429.2  6.654e-14
+       3 + geometria cilindrica 0.2679 2.219 1.724 3.657 591.0 342.8  1.417e-13
+ 4 + tasa integrada en el radio 0.2465 2.030 1.555 3.657 591.0 380.1  1.964e-14
+       5 + balance de nitrogeno 0.2041 1.632 1.219 3.657 591.0 484.8 -1.503e-13
+       6 + alcalinidad acoplada 0.2041 1.632 1.219 3.657 591.0 484.9  0.000e+00
+                 7 + PPE citada 0.2041 1.632 1.219 1.880 303.8 249.3  0.000e+00
+
+  La energia del paso 0 corresponde a 24 h de luz.  El manuscrito 
+  enviado cobraba 16 h mientras el crecimiento corria a 24 h.
+  Los pasos se comparan todos a 7 d, que es el lote del manuscrito.
+
+==========================================================================
+3. MODELO CORREGIDO: las tres camaras a 2754 m, lote de 7 d, BG-11
+==========================================================================
+    D    V_L       kla      X   tau     Da   eta    pH
+ 0.10  3.998 1.354e-04 0.2041 2.892 0.2055 3.604 6.724
+ 0.15  8.995 5.945e-05 0.1744 3.709 0.3615 5.623 6.725
+ 0.20 15.991 3.316e-05 0.1529 4.336 0.5269 6.991 6.755
+
+    D bruta  neta P_led     E  emit razon   req
+ 0.10 1.632 1.219 13.79 1.880 303.8 249.3 582.1
+ 0.15 3.060 2.214 20.68 2.652 428.5 193.6 480.7
+ 0.20 4.639 3.255 27.57 3.424 553.3 170.0 435.9
+
+  bruta/neta: 1.339  1.382  1.425  
+  cierre del balance de carbono (%): 3.9e-13  5.5e-13  4.4e-13  
+  desajuste neta vs biomasa (%):    0.0e+00  -4.1e-14  -3.2e-13  
+
+==========================================================================
+4. FACTOR DE ALTITUD: efecto de la presion de vapor
+==========================================================================
+  base                               gas seco  con vapor
+  b = 0.00 (caudal volumetrico)        0.7138     0.7071
+  b = 0.50                             0.8449     0.8369
+  b = 0.80                             0.9348     0.9260
+  b = 1.00                             1.0000     0.9905
+  b = 1.10                             1.0343     1.0245
+  b = 1.20                             1.0697     1.0596
+
+  correccion por vapor, constante en b: 0.99053 (-0.95 %)
+  cancelacion exacta en b* = 1.0282 (sin vapor seria 1.0000)
+
+==========================================================================
+5. BARRIDO DE ALTITUD: CO2 neto fijado (g)
+==========================================================================
+        4.0 L  9.0 L 16.0 L
+0 m    1.2233 2.2218 3.2659
+2500 m 1.2192 2.2146 3.2559
+2754 m 1.2186 2.2137 3.2546
+3000 m 1.2181 2.2127 3.2533
+3500 m 1.2170 2.2107 3.2503
+
+  cambio respecto al nivel del mar (%)
+        4.0 L  9.0 L 16.0 L
+0 m     0.000  0.000  0.000
+2500 m -0.339 -0.323 -0.307
+2754 m -0.382 -0.364 -0.348
+3000 m -0.425 -0.407 -0.389
+3500 m -0.518 -0.498 -0.479
+
+==========================================================================
+5.bis EL MEDIO DECIDE: f/2 frente a BG-11
+==========================================================================
+  K_N = 149 g m-3   f_N inicial: f/2 0.2685   BG-11 0.8801
+
+ medio    D       X consumido_pct  neta_g  razon
+   f/2 0.10 0.05863        14.686 0.06829 4448.7
+ BG-11 0.10 0.20406         4.621 1.21864  249.3
+   f/2 0.15 0.05708        13.821 0.12600 3401.3
+ BG-11 0.15 0.17438         3.851 2.21368  193.6
+   f/2 0.20 0.05552        12.950 0.17467 3167.6
+ BG-11 0.20 0.15286         3.284 3.25460  170.0
+
+  Ningun medio agota el nitrato en 7 d: la limitacion es de TASA.
+  BG-11 multiplica la fijacion neta por 18.0 frente a f/2.
+
+==========================================================================
+6. REGIMEN DE LIMITACION POR CARBONO
+==========================================================================
+  S_crit para alpha = 0.90 : 0.0753 mol m-3 = 75.3 mmol m-3
+  S_crit para alpha = 0.95 : 0.1590 mol m-3 = 159.0 mmol m-3
+  S_crit para alpha = 0.99 : 0.8286 mol m-3 = 828.6 mmol m-3
+
+  Termino de Monod sobre CO2 disuelto, solo horas de luz:
+    D = 0.10 m  minimo fuera del transitorio 0.9921  |  >0.99 en 100.0 % de las horas
+    D = 0.15 m  minimo fuera del transitorio 0.9907  |  >0.99 en 100.0 % de las horas
+    D = 0.20 m  minimo fuera del transitorio 0.9893  |  >0.99 en 91.6 % de las horas
+
+  nitrato consumido en 7 d, BG-11 (%): 4.6 3.9 3.3
+
+==========================================================================
+7. BALANCE OPERATIVO DE CARBONO
+==========================================================================
+  emision del soplante solo: 54.30 g CO2-eq en el lote
+    D = 0.10 m  con la luz GRATIS la razon seria 44.6  |  EF de equilibrio 0.648 g/kWh  |  productividad de equilibrio 5.483 g L-1 d-1 frente a 0.0220 lograda
+    D = 0.15 m  con la luz GRATIS la razon seria 24.5  |  EF de equilibrio 0.835 g/kWh  |  productividad de equilibrio 3.438 g L-1 d-1 frente a 0.0178 lograda
+    D = 0.20 m  con la luz GRATIS la razon seria 16.7  |  EF de equilibrio 0.951 g/kWh  |  productividad de equilibrio 2.496 g L-1 d-1 frente a 0.0147 lograda
+
+==========================================================================
+8. FIGURAS
+==========================================================================
+   Resultados/figura1.png 
+  
+==========================================================================
+FIN.  Tablas guardadas en Resultados/
+==========================================================================

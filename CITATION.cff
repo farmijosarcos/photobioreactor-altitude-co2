@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+type: software
+title: "Modelling Altitude-Dependent CO2 Mass Transfer and the Operational Carbon Balance of Microalgal Photobioreactors: R code and supplementary material"
+version: "3.0.0"
+date-released: "2026-12-27"
+license: MIT
+repository-code: "https://github.com/farmijosarcos/photobioreactor-altitude-co2"
+authors:
+  - family-names: "Armijos-Arcos"
+    given-names: "Freddy M."
+    orcid: "https://orcid.org/0000-0003-2687-3339"
+    affiliation: "Escuela Superior Politécnica de Chimborazo (ESPOCH)"
+  - family-names: "Jerves-Cobo"
+    given-names: "Rubén F."
+    orcid: "https://orcid.org/0000-0002-7141-2390"
+  - family-names: "Salazar"
+    given-names: "Cristian A."
+    orcid: "https://orcid.org/0000-0002-6927-7863"
+keywords:
+  - photobioreactor
+  - microalgae
+  - CO2 mass transfer
+  - high altitude
+  - carbon balance
+  - global sensitivity analysis
+  - R
