@@ -5,6 +5,7 @@ title: "Modelling Altitude-Dependent CO2 Mass Transfer and the Operational Carbo
 version: "3.0.0"
 date-released: "2026-12-27"
 license: MIT
+doi: 10.5281/zenodo.25698072
 repository-code: "https://github.com/farmijosarcos/photobioreactor-altitude-co2"
 authors:
   - family-names: "Armijos-Arcos"

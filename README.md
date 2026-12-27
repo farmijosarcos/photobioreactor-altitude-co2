@@ -1,5 +1,7 @@
 # Modelo de fotobiorreactor a gran altitud — código de reproducción
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25698071.svg)](https://doi.org/10.5281/zenodo.25698071)
+
 Código del artículo *Modelling Altitude-Dependent CO2 Mass Transfer and the
 Operational Carbon Balance of Microalgal Photobioreactors*.
 Proyecto DIPI-077, ESPOCH, Riobamba.
@@ -107,6 +109,10 @@ Lo que sí es robusto es el signo del balance operativo: con la iluminación con
 el consumo auxiliar por sí solo emite 54.3 g de CO₂-eq por lote frente a 1.2–3.3 g fijados.
 
 ## Cómo citar
+
+> Armijos-Arcos, F. M., Jerves-Cobo, R. F., & Salazar, C. A. (2026). *Modelling Altitude-Dependent CO2 Mass Transfer and the Operational Carbon Balance of Microalgal Photobioreactors: R code and supplementary material* (v3.0.0). Zenodo. https://doi.org/10.5281/zenodo.25698072
+
+El DOI [10.5281/zenodo.25698071](https://doi.org/10.5281/zenodo.25698071) agrupa todas las versiones y resuelve siempre a la más reciente.
 
 Los metadatos de cita están en [`CITATION.cff`](CITATION.cff) (botón *Cite this repository* en GitHub).
 
